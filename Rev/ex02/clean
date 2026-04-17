@@ -1,0 +1,14 @@
+#!/bin/sh
+find . -type f \( -name "*~" -o -name "#*#" \) -print -exec rm -f {} +
+
+#find . olha o diretorio atual e subdiretorios dentro do atual.
+# -type f olha apenas arquivos.
+# \( \) agrupa os padroes de nomes usando o "\" para que o shell nao interprete os parenteses.
+#-name "*~" procura usando a logica de arquivos terminados em ~ (ex.clean~) visto normalmente em arquivos usando para backup.
+# -o = ou .
+#-name "#*#" procurar usando a logica de arquivos comecados e terminados em "#" visto normalmente em autosaves.
+#-print mostra na tela cada arquivo encontrado antes de ser deletado.
+#exec rm -f parte de delecao.
+#rm -f remove forcadamente
+# {} representa o nome de cada arquivo encontrado por find.
+# + diz para o find executar o rm -f para todos os arquivos encontrados.
